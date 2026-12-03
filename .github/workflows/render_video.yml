@@ -22,7 +22,7 @@ jobs:
           npx playwright install chromium
           sudo apt-get update && sudo apt-get install -y ffmpeg
 
-      - name: Record 1080x1920 Invitation Sequence
+      - name: Record 1080x1920 Luxury Invitation
         run: |
           cat << 'EOF' > record.js
           const { chromium } = require('playwright');
@@ -42,6 +42,7 @@ jobs:
             const page = await context.newPage();
             const fileUrl = 'file://' + path.resolve('index.html');
             await page.goto(fileUrl, { waitUntil: 'networkidle' });
+            await page.evaluate(() => document.fonts.ready);
             await page.evaluate(() => window.runAutoDemo());
             await context.close();
             await browser.close();
@@ -49,13 +50,13 @@ jobs:
           EOF
           node record.js
 
-      - name: Convert to Instagram & WhatsApp Ready H.264 MP4
+      - name: Encode High-Bitrate Instagram & WhatsApp MP4
         run: |
           WEBM_FILE=$(ls raw_video/*.webm | head -n 1)
-          ffmpeg -i "$WEBM_FILE" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 -movflags +faststart Manjunath_Deepa_Engagement.mp4
+          ffmpeg -i "$WEBM_FILE" -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -r 30 -movflags +faststart Manjunath_Deepa_Engagement_v2.mp4
 
       - name: Upload Downloadable MP4 Video
         uses: actions/upload-artifact@v4
         with:
-          name: Manjunath_Deepa_Engagement_Video
-          path: Manjunath_Deepa_Engagement.mp4
+          name: Manjunath_Deepa_Engagement_HD
+          path: Manjunath_Deepa_Engagement_v2.mp4
