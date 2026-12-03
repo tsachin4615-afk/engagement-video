@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engagement Ceremony - Manjunath & Deepa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sage-dark: #4f6653;
+      --sage-mid: #6f8872;
+      --sage-light: #dce5dc;
+      --cream: #fbf8f1;
+      --gold: #c69c53;
+      --gold-light: #e7cf9b;
+      --forest: #243b2a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a241c;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--forest);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .canvas-frame {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    /* Subtle watercolor floral background accents */
+    .bg-wash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 6%, rgba(244, 179, 130, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 92% 10%, rgba(235, 138, 118, 0.32) 0%, transparent 34%),
+        radial-gradient(circle at 10% 88%, rgba(244, 179, 130, 0.32) 0%, transparent 34%),
+        radial-gradient(circle at 90% 92%, rgba(111, 136, 114, 0.28) 0%, transparent 36%);
+      z-index: 0;
+    }
+
+    /* Gold shimmer particles */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* CURTAIN OVERLAY */
+    .curtain-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      pointer-events: auto;
+      transition: visibility 1.6s ease;
+    }
+
+    .curtain-wrapper.opened {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.04) 0px,
+          rgba(0,0,0,0.08) 18px,
+          rgba(255,255,255,0.05) 36px
+        ),
+        linear-gradient(135deg, #5d7660 0%, #465c49 50%, #374a3a 100%);
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+      position: relative;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.35);
+    }
+
+    .curtain-left { border-right: 2px solid var(--gold); }
+    .curtain-right { border-left: 2px solid var(--gold); }
+
+    .curtain-wrapper.opened .curtain-left { transform: translateX(-102%); }
+    .curtain-wrapper.opened .curtain-right { transform: translateX(102%); }
+
+    .crest-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fbf8f1 62%, #efe4cc 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 0 6px rgba(198,156,83,0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      z-index: 60;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      animation: pulseCrest 2s infinite ease-in-out;
+    }
+
+    .curtain-wrapper.opened .crest-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+    }
+
+    @keyframes pulseCrest {
+      0%, 100% { box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 0 5px rgba(198,156,83,0.25); }
+      50% { box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 0 12px rgba(198,156,83,0.45); }
+    }
+
+    .crest-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--forest);
+      letter-spacing: 2px;
+    }
+
+    .crest-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      color: var(--gold);
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* MAIN CARD CONTENT */
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: 46px 26px;
+      text-align: center;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto;
+      width: 78%;
+    }
+    .gold-divider span {
+      height: 1.5px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .gold-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .invite-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      letter-spacing: 1px;
+      color: #4f6653;
+      margin-top: 10px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--forest);
+      margin: 10px 0 6px;
+    }
+
+    .of-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--sage-dark);
+      margin-bottom: 12px;
+    }
+
+    /* Interlocking Rings SVG */
+    .rings-wrap {
+      margin: 8px auto 14px;
+      width: 110px;
+      height: 66px;
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 56px;
+      line-height: 1.15;
+      color: var(--forest);
+      text-shadow: 0 2px 10px rgba(198,156,83,0.18);
+      margin: 6px 0;
+    }
+
+    .ampersand {
+      color: var(--gold);
+      font-size: 46px;
+    }
+
+    /* SCRATCH HEART CARD */
+    .scratch-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 24px;
+      padding: 26px 20px;
+      margin: 18px 0;
+      box-shadow: 0 12px 30px rgba(36, 59, 42, 0.08);
+    }
+
+    .scratch-label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .heart-stage {
+      position: relative;
+      width: 240px;
+      height: 210px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .revealed-date {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .revealed-day {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .revealed-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.15;
+      margin: 4px 0;
+    }
+
+    .revealed-time {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--sage-dark);
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .save-pill {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c69c53, #a87f38);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(198,156,83,0.35);
+    }
+
+    /* VENUE & CONTACT CARD */
+    .venue-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe2 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-top: 18px;
+      box-shadow: 0 14px 32px rgba(36, 59, 42, 0.08);
+    }
+
+    .venue-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+
+    .venue-address {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #36493b;
+      font-weight: 500;
+    }
+
+    .contact-strip {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--gold);
+      font-size: 14px;
+      color: var(--forest);
+    }
+
+    .contact-numbers {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-blessing {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--sage-dark);
+      margin-top: 26px;
+      padding-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-wash"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- CURTAIN OPENING -->
+  <div class="curtain-wrapper" id="curtainWrapper">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <button class="crest-btn" id="openBtn" aria-label="Tap to Open">
+      <div class="crest-initials">M &amp; D</div>
+      <div class="crest-sub">Tap to Open</div>
+    </button>
+  </div>
+
+  <!-- MAIN INVITATION -->
+  <main class="canvas-frame">
+    <section class="section">
+      <div class="gold-divider"><span></span><div class="gold-diamond"></div><span></span></div>
+      <p class="invite-lead">You are cordially invited to the</p>
+      <h1 class="hero-title">Engagement<br>Ceremony</h1>
+      <p class="of-word">of</p>
+
+      <!-- Interlocking Gold Rings -->
+      <div class="rings-wrap">
+        <svg viewBox="0 0 140 84" width="110" height="66" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringGold" x1="0" y1="0" x2="140" y2="84" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f2d694"/>
+              <stop offset="50%" stop-color="#c69c53"/>
+              <stop offset="100%" stop-color="#8c6723"/>
+            </linearGradient>
+          </defs>
+          <circle cx="52" cy="44" r="28" stroke="url(#ringGold)" stroke-width="6.5"/>
+          <circle cx="88" cy="40" r="28" stroke="url(#ringGold)" stroke-width="6.5"/>
+          <polygon points="88,4 95,12 88,18 81,12" fill="#e7cf9b" stroke="#a87f38" stroke-width="1.2"/>
+        </svg>
+      </div>
+
+      <h2 class="couple-names">Manjunath <span class="ampersand">&amp;</span> Deepa</h2>
+      <div class="gold-divider"><span></span><div class="gold-diamond"></div><span></span></div>
+
+      <!-- SCRATCH TO REVEAL DATE -->
+      <div class="scratch-box">
+        <p class="scratch-label">Scratch the Heart to Reveal the Date</p>
+        <div class="heart-stage">
+          <div class="revealed-date">
+            <div class="revealed-day">Sunday</div>
+            <div class="revealed-main">20th December<br>2026</div>
+            <div class="revealed-time">At 10:30 AM</div>
+          </div>
+          <canvas id="scratchCanvas" width="240" height="210"></canvas>
+        </div>
+        <div class="save-pill">Save The Date</div>
+      </div>
+
+      <!-- VENUE & CONTACT -->
+      <div class="venue-card" id="venueCard">
+        <div class="venue-heading">Venue</div>
+        <p class="venue-address">
+          <strong>Vijay Function Hall</strong><br>
+          Radio Kendra, Near Itagi Petrol Pump<br>
+          Vijayapur
+        </p>
+        <div class="contact-strip">
+          <div>For Enquiries &amp; Blessings</div>
+          <div class="contact-numbers">8105132224 / 7411477101</div>
+        </div>
+      </div>
+
+      <p class="footer-blessing">We look forward to celebrating with you!</p>
+    </section>
+  </main>
+
+  <script>
+    // 1. Curtain Open Logic
+    const curtainWrapper = document.getElementById('curtainWrapper');
+    const openBtn = document.getElementById('openBtn');
+    function openCurtains() {
+      curtainWrapper.classList.add('opened');
+    }
+    openBtn.addEventListener('click', openCurtains);
+
+    // 2. Heart Scratch Card Setup
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const sCtx = scratchCanvas.getContext('2d');
+
+    function drawHeartFoil() {
+      sCtx.clearRect(0, 0, 240, 210);
+      sCtx.save();
+      sCtx.beginPath();
+      const topCurveHeight = 210 * 0.3;
+      sCtx.moveTo(120, topCurveHeight);
+      sCtx.bezierCurveTo(120, 0, 10, 0, 10, topCurveHeight);
+      sCtx.bezierCurveTo(10, 115, 120, 155, 120, 198);
+      sCtx.bezierCurveTo(120, 155, 230, 115, 230, topCurveHeight);
+      sCtx.bezierCurveTo(230, 0, 120, 0, 120, topCurveHeight);
+      sCtx.closePath();
+
+      const grad = sCtx.createLinearGradient(0, 0, 240, 210);
+      grad.addColorStop(0, '#6f8872');
+      grad.addColorStop(0.5, '#4f6653');
+      grad.addColorStop(1, '#3b4e3e');
+      sCtx.fillStyle = grad;
+      sCtx.fill();
+
+      sCtx.lineWidth = 3;
+      sCtx.strokeStyle = '#c69c53';
+      sCtx.stroke();
+
+      // Shimmer dots inside heart
+      sCtx.fillStyle = 'rgba(231, 207, 155, 0.55)';
+      for (let i = 0; i < 45; i++) {
+        const rx = 35 + Math.random() * 170;
+        const ry = 25 + Math.random() * 135;
+        sCtx.beginPath();
+        sCtx.arc(rx, ry, 1.8, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      sCtx.fillStyle = '#fbf8f1';
+      sCtx.font = '600 13px Montserrat, sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('SCRATCH HERE', 120, 102);
+      sCtx.restore();
+    }
+    drawHeartFoil();
+
+    let isScratching = false;
+    let confettiTriggered = false;
+
+    function scratchAt(x, y) {
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.beginPath();
+      sCtx.arc(x, y, 24, 0, Math.PI * 2);
+      sCtx.fill();
+      if (!confettiTriggered) {
+        confettiTriggered = true;
+        burstConfetti();
+      }
+    }
+
+    scratchCanvas.addEventListener('pointerdown', (e) => {
+      isScratching = true;
+      const rect = scratchCanvas.getBoundingClientRect();
+      scratchAt(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    window.addEventListener('pointerup', () => isScratching = false);
+    scratchCanvas.addEventListener('pointermove', (e) => {
+      if (!isScratching) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      scratchAt(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    // 3. Ambient Gold Bokeh & Confetti Particles
+    const pCanvas = document.getElementById('particles');
+    const pCtx = pCanvas.getContext('2d');
+    function resizeParticles() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    resizeParticles();
+    window.addEventListener('resize', resizeParticles);
+
+    const particles = Array.from({ length: 28 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.5 + Math.random() * 2.5,
+      vy: -0.3 - Math.random() * 0.5,
+      vx: (Math.random() - 0.5) * 0.4,
+      confetti: false
+    }));
+
+    function burstConfetti() {
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
+          y: window.innerHeight * 0.45,
+          r: 3 + Math.random() * 4,
+          vy: -3 - Math.random() * 5,
+          vx: (Math.random() - 0.5) * 7,
+          confetti: true
+        });
+      }
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.confetti) {
+          p.vy += 0.14; // gravity
+        } else if (p.y < -10) {
+          p.y = pCanvas.height + 10;
+        }
+        pCtx.fillStyle = p.confetti ? '#c69c53' : 'rgba(198, 156, 83, 0.45)';
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Automated demo sequence trigger (used by GitHub Actions video renderer)
+    window.runAutoDemo = async function() {
+      await new Promise(r => setTimeout(r, 1400));
+      openCurtains();
+      await new Promise(r => setTimeout(r, 2600));
+      // Smooth scratch strokes across the heart
+      for (let row = 65; row <= 135; row += 22) {
+        for (let col = 65; col <= 175; col += 14) {
+          scratchAt(col, row);
+          await new Promise(r => setTimeout(r, 35));
+        }
+      }
+      await new Promise(r => setTimeout(r, 2200));
+      // Smooth scroll down to show Venue & Contact
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      await new Promise(r => setTimeout(r, 3200));
+    };
+  </script>
+</body>
+</html>
