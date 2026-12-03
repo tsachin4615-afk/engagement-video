@@ -1,0 +1,61 @@
+name: Render Engagement Video (MP4)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  render-mp4:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright & FFmpeg
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install chromium
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Record 1080x1920 Invitation Sequence
+        run: |
+          cat << 'EOF' > record.js
+          const { chromium } = require('playwright');
+          const path = require('path');
+
+          (async () => {
+            const browser = await chromium.launch();
+            const context = await browser.newContext({
+              viewport: { width: 540, height: 960 },
+              deviceScaleFactor: 2,
+              recordVideo: {
+                dir: 'raw_video/',
+                size: { width: 1080, height: 1920 }
+              }
+            });
+
+            const page = await context.newPage();
+            const fileUrl = 'file://' + path.resolve('index.html');
+            await page.goto(fileUrl, { waitUntil: 'networkidle' });
+            await page.evaluate(() => window.runAutoDemo());
+            await context.close();
+            await browser.close();
+          })();
+          EOF
+          node record.js
+
+      - name: Convert to Instagram & WhatsApp Ready H.264 MP4
+        run: |
+          WEBM_FILE=$(ls raw_video/*.webm | head -n 1)
+          ffmpeg -i "$WEBM_FILE" -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 30 -movflags +faststart Manjunath_Deepa_Engagement.mp4
+
+      - name: Upload Downloadable MP4 Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: Manjunath_Deepa_Engagement_Video
+          path: Manjunath_Deepa_Engagement.mp4
