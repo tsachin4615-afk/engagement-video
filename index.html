@@ -6,68 +6,72 @@
   <title>Engagement Ceremony - Manjunath & Deepa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sage-dark: #4f6653;
-      --sage-mid: #6f8872;
-      --sage-light: #dce5dc;
-      --cream: #fbf8f1;
-      --gold: #c69c53;
-      --gold-light: #e7cf9b;
-      --forest: #243b2a;
+      --sage-deep: #344938;
+      --sage-mid: #56705a;
+      --sage-soft: #8ba38e;
+      --cream: #fbf7ef;
+      --ivory: #fffdf9;
+      --gold: #c89d4c;
+      --gold-bright: #ebd296;
+      --gold-dark: #8e6822;
+      --forest: #1f3323;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background: #1a241c;
+    html, body {
+      width: 540px;
+      min-height: 960px;
+      background: var(--cream);
       font-family: 'Montserrat', sans-serif;
       color: var(--forest);
       overflow-x: hidden;
-      display: flex;
-      justify-content: center;
+      scroll-behavior: smooth;
     }
 
-    .canvas-frame {
-      width: 100%;
-      max-width: 540px;
-      min-height: 100vh;
-      background: var(--cream);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-    }
-
-    /* Subtle watercolor floral background accents */
-    .bg-wash {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 8% 6%, rgba(244, 179, 130, 0.35) 0%, transparent 32%),
-        radial-gradient(circle at 92% 10%, rgba(235, 138, 118, 0.32) 0%, transparent 34%),
-        radial-gradient(circle at 10% 88%, rgba(244, 179, 130, 0.32) 0%, transparent 34%),
-        radial-gradient(circle at 90% 92%, rgba(111, 136, 114, 0.28) 0%, transparent 36%);
-      z-index: 0;
-    }
-
-    /* Gold shimmer particles */
+    /* Ambient floating gold dust & confetti */
     #particles {
       position: fixed;
       inset: 0;
+      width: 540px;
+      height: 960px;
       pointer-events: none;
-      z-index: 15;
+      z-index: 40;
     }
 
-    /* CURTAIN OVERLAY */
+    /* Fixed Botanical & Gold Inner Frame */
+    .luxury-border {
+      position: fixed;
+      inset: 14px;
+      border: 1.5px solid rgba(200, 157, 76, 0.55);
+      border-radius: 24px;
+      pointer-events: none;
+      z-index: 30;
+      box-shadow: inset 0 0 0 4px rgba(251, 247, 239, 0.6), inset 0 0 0 5px rgba(200, 157, 76, 0.28);
+    }
+
+    /* Corner Florals SVG Overlay */
+    .floral-corners {
+      position: fixed;
+      inset: 0;
+      width: 540px;
+      height: 960px;
+      pointer-events: none;
+      z-index: 25;
+    }
+
+    /* CURTAIN OPENING OVERLAY */
     .curtain-wrapper {
       position: fixed;
       inset: 0;
-      z-index: 50;
+      width: 540px;
+      height: 960px;
+      z-index: 60;
       display: flex;
-      pointer-events: auto;
-      transition: visibility 1.6s ease;
+      transition: visibility 1.8s ease;
     }
 
     .curtain-wrapper.opened {
@@ -81,93 +85,108 @@
       background:
         repeating-linear-gradient(
           90deg,
-          rgba(255,255,255,0.04) 0px,
-          rgba(0,0,0,0.08) 18px,
-          rgba(255,255,255,0.05) 36px
+          rgba(255,255,255,0.06) 0px,
+          rgba(0,0,0,0.14) 22px,
+          rgba(255,255,255,0.08) 44px
         ),
-        linear-gradient(135deg, #5d7660 0%, #465c49 50%, #374a3a 100%);
-      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+        radial-gradient(circle at 50% 30%, #637e67 0%, #3d5441 65%, #283a2b 100%);
+      transition: transform 1.8s cubic-bezier(0.76, 0, 0.24, 1);
       position: relative;
-      box-shadow: inset 0 0 50px rgba(0,0,0,0.35);
+      box-shadow: inset 0 0 70px rgba(0,0,0,0.45);
     }
 
-    .curtain-left { border-right: 2px solid var(--gold); }
-    .curtain-right { border-left: 2px solid var(--gold); }
+    .curtain-left { border-right: 3px solid var(--gold); }
+    .curtain-right { border-left: 3px solid var(--gold); }
 
-    .curtain-wrapper.opened .curtain-left { transform: translateX(-102%); }
-    .curtain-wrapper.opened .curtain-right { transform: translateX(102%); }
+    .curtain-wrapper.opened .curtain-left { transform: translateX(-103%); }
+    .curtain-wrapper.opened .curtain-right { transform: translateX(103%); }
 
     .crest-btn {
       position: absolute;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 156px;
-      height: 156px;
+      width: 176px;
+      height: 176px;
       border-radius: 50%;
-      background: radial-gradient(circle, #fbf8f1 62%, #efe4cc 100%);
-      border: 3px solid var(--gold);
-      box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 0 6px rgba(198,156,83,0.28);
+      background: radial-gradient(circle, #fffdf9 58%, #f1e3c4 100%);
+      border: 3.5px solid var(--gold);
+      box-shadow:
+        0 18px 45px rgba(0,0,0,0.5),
+        0 0 0 8px rgba(200, 157, 76, 0.28),
+        inset 0 0 0 5px rgba(200, 157, 76, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      cursor: pointer;
-      z-index: 60;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-      animation: pulseCrest 2s infinite ease-in-out;
+      z-index: 70;
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
 
     .curtain-wrapper.opened .crest-btn {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.85);
+      transform: translate(-50%, -50%) scale(0.82);
     }
 
-    @keyframes pulseCrest {
-      0%, 100% { box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 0 5px rgba(198,156,83,0.25); }
-      50% { box-shadow: 0 12px 35px rgba(0,0,0,0.45), 0 0 0 12px rgba(198,156,83,0.45); }
+    .crest-ring-label {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
     }
 
     .crest-initials {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
+      font-family: 'Great Vibes', cursive;
+      font-size: 46px;
+      line-height: 1;
       color: var(--forest);
-      letter-spacing: 2px;
     }
 
     .crest-sub {
-      font-size: 10px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c89d4c, #9d742b);
+      color: #fff;
+      font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: 2.2px;
-      color: var(--gold);
-      margin-top: 6px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    /* MAIN CARD CONTENT */
-    .section {
+    /* MAIN SCROLLABLE INVITATION */
+    .page-content {
       position: relative;
-      z-index: 2;
-      padding: 46px 26px;
+      z-index: 10;
+      width: 540px;
+      padding: 48px 34px 40px;
       text-align: center;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,0.95) 0%, rgba(251,247,239,0.88) 65%, rgba(242,233,215,0.92) 100%);
     }
 
-    .gold-divider {
+    /* Top Valance Drape */
+    .top-drape {
+      width: 100%;
+      margin: -20px auto 6px;
+    }
+
+    .ornament-line {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 14px auto;
-      width: 78%;
+      gap: 12px;
+      margin: 10px auto;
+      width: 82%;
     }
-    .gold-divider span {
+    .ornament-line span {
       height: 1.5px;
       flex: 1;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
-    .gold-diamond {
+    .ornament-diamond {
       width: 8px;
       height: 8px;
       background: var(--gold);
@@ -176,73 +195,91 @@
 
     .invite-lead {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      letter-spacing: 1px;
-      color: #4f6653;
-      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--sage-mid);
+      margin-top: 4px;
     }
 
     .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 46px;
+      font-family: 'Cinzel', serif;
+      font-size: 38px;
       font-weight: 700;
-      line-height: 1.05;
+      line-height: 1.15;
+      letter-spacing: 1.5px;
       color: var(--forest);
-      margin: 10px 0 6px;
+      margin: 8px 0 4px;
     }
 
     .of-word {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 22px;
-      color: var(--sage-dark);
-      margin-bottom: 12px;
+      font-size: 24px;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
     }
 
-    /* Interlocking Rings SVG */
     .rings-wrap {
-      margin: 8px auto 14px;
-      width: 110px;
-      height: 66px;
+      margin: 2px auto 6px;
     }
 
     .couple-names {
       font-family: 'Great Vibes', cursive;
-      font-size: 56px;
-      line-height: 1.15;
+      font-size: 64px;
+      line-height: 1.12;
       color: var(--forest);
-      text-shadow: 0 2px 10px rgba(198,156,83,0.18);
-      margin: 6px 0;
+      text-shadow: 0 3px 14px rgba(200, 157, 76, 0.25);
+      margin: 4px 0;
     }
 
     .ampersand {
       color: var(--gold);
-      font-size: 46px;
+      font-size: 52px;
+      margin: 0 4px;
     }
 
-    /* SCRATCH HEART CARD */
-    .scratch-box {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid var(--gold-light);
-      border-radius: 24px;
-      padding: 26px 20px;
-      margin: 18px 0;
-      box-shadow: 0 12px 30px rgba(36, 59, 42, 0.08);
+    .blessing-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #49604d;
+      max-width: 390px;
+      margin: 6px auto 14px;
+      line-height: 1.45;
     }
 
-    .scratch-label {
-      font-size: 11px;
-      letter-spacing: 2.5px;
+    /* Classical Garden Fountain Illustration */
+    .fountain-wrap {
+      margin: 6px auto 22px;
+      opacity: 0.95;
+    }
+
+    /* SCRATCH HEART SECTION */
+    .luxury-card {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1.5px solid rgba(200, 157, 76, 0.65);
+      border-radius: 26px;
+      padding: 26px 22px;
+      margin: 22px 0;
+      box-shadow: 0 14px 36px rgba(31, 51, 35, 0.09);
+      position: relative;
+    }
+
+    .section-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--sage-dark);
-      font-weight: 600;
+      color: var(--gold-dark);
       margin-bottom: 14px;
     }
 
     .heart-stage {
       position: relative;
-      width: 240px;
-      height: 210px;
+      width: 260px;
+      height: 225px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -251,239 +288,380 @@
 
     .revealed-date {
       text-align: center;
-      padding: 10px;
     }
 
     .revealed-day {
-      font-size: 13px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: 2.5px;
+      color: var(--gold-dark);
+      font-weight: 700;
     }
 
     .revealed-main {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
+      font-size: 35px;
       font-weight: 700;
       color: var(--forest);
-      line-height: 1.15;
-      margin: 4px 0;
+      line-height: 1.12;
+      margin: 5px 0;
     }
 
     .revealed-time {
       font-size: 15px;
       font-weight: 600;
-      color: var(--sage-dark);
+      color: var(--sage-mid);
+      letter-spacing: 0.5px;
     }
 
     #scratchCanvas {
       position: absolute;
       inset: 0;
-      cursor: pointer;
-      touch-action: none;
+    }
+
+    /* Animated Scratch Cursor */
+    .scratch-cursor {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 20%, rgba(235,210,150,0.75) 70%, transparent 100%);
+      box-shadow: 0 0 18px rgba(200, 157, 76, 0.9);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      z-index: 20;
     }
 
     .save-pill {
       display: inline-block;
       margin-top: 14px;
-      padding: 9px 22px;
+      padding: 10px 26px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #c69c53, #a87f38);
+      background: linear-gradient(135deg, #c89d4c, #997028);
       color: #fff;
-      font-size: 12px;
+      font-family: 'Cinzel', serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 8px 20px rgba(200, 157, 76, 0.38);
+    }
+
+    /* LIVE COUNTDOWN BAR */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cd-box {
+      background: linear-gradient(180deg, #fbf7ef 0%, #f1e7d2 100%);
+      border: 1px solid rgba(200, 157, 76, 0.55);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      box-shadow: 0 6px 16px rgba(198,156,83,0.35);
+      color: var(--sage-mid);
+      margin-top: 5px;
     }
 
     /* VENUE & CONTACT CARD */
-    .venue-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f5efe2 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 24px;
-      padding: 28px 22px;
-      margin-top: 18px;
-      box-shadow: 0 14px 32px rgba(36, 59, 42, 0.08);
-    }
-
-    .venue-heading {
+    .venue-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--forest);
-      margin-bottom: 8px;
+      margin: 6px 0 8px;
     }
 
-    .venue-address {
+    .venue-text {
       font-size: 15px;
-      line-height: 1.6;
-      color: #36493b;
+      line-height: 1.65;
+      color: #2f4333;
       font-weight: 500;
     }
 
-    .contact-strip {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--gold);
-      font-size: 14px;
-      color: var(--forest);
+    .contact-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+      width: 85%;
     }
 
-    .contact-numbers {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+    .contact-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sage-mid);
+      font-weight: 600;
+    }
+
+    .contact-nums {
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--sage-dark);
-      margin-top: 4px;
-      letter-spacing: 0.5px;
+      color: var(--forest);
+      margin-top: 6px;
+      letter-spacing: 1px;
     }
 
-    .footer-blessing {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 20px;
-      color: var(--sage-dark);
-      margin-top: 26px;
-      padding-bottom: 30px;
+    .closing-note {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: var(--gold-dark);
+      margin: 24px 0 36px;
     }
   </style>
 </head>
 <body>
-  <div class="bg-wash"></div>
   <canvas id="particles"></canvas>
+  <div class="luxury-border"></div>
 
-  <!-- CURTAIN OPENING -->
+  <!-- Fixed Watercolor Botanical Corner Arrangements -->
+  <svg class="floral-corners" viewBox="0 0 540 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Top Left Rose & Eucalyptus Cluster -->
+    <g opacity="0.92">
+      <ellipse cx="42" cy="88" rx="34" ry="14" transform="rotate(-38 42 88)" fill="#7d9780"/>
+      <ellipse cx="92" cy="40" rx="32" ry="13" transform="rotate(-15 92 40)" fill="#96af98"/>
+      <ellipse cx="26" cy="145" rx="28" ry="11" transform="rotate(-65 26 145)" fill="#5f7a63"/>
+      <circle cx="48" cy="48" r="36" fill="#f3b28c"/>
+      <circle cx="48" cy="48" r="24" fill="#e68d73"/>
+      <circle cx="48" cy="48" r="12" fill="#d97159"/>
+      <circle cx="96" cy="74" r="22" fill="#f7d2b5"/>
+      <circle cx="96" cy="74" r="12" fill="#eab08a"/>
+    </g>
+    <!-- Top Right Rose & Eucalyptus Cluster -->
+    <g opacity="0.92">
+      <ellipse cx="498" cy="88" rx="34" ry="14" transform="rotate(38 498 88)" fill="#7d9780"/>
+      <ellipse cx="448" cy="40" rx="32" ry="13" transform="rotate(15 448 40)" fill="#96af98"/>
+      <ellipse cx="514" cy="145" rx="28" ry="11" transform="rotate(65 514 145)" fill="#5f7a63"/>
+      <circle cx="492" cy="48" r="36" fill="#f3b28c"/>
+      <circle cx="492" cy="48" r="24" fill="#e68d73"/>
+      <circle cx="492" cy="48" r="12" fill="#d97159"/>
+      <circle cx="444" cy="74" r="22" fill="#f7d2b5"/>
+      <circle cx="444" cy="74" r="12" fill="#eab08a"/>
+    </g>
+    <!-- Bottom Left Cluster -->
+    <g opacity="0.92">
+      <ellipse cx="45" cy="870" rx="36" ry="14" transform="rotate(35 45 870)" fill="#7d9780"/>
+      <ellipse cx="95" cy="920" rx="32" ry="13" transform="rotate(12 95 920)" fill="#96af98"/>
+      <circle cx="46" cy="914" r="36" fill="#f3b28c"/>
+      <circle cx="46" cy="914" r="23" fill="#e68d73"/>
+      <circle cx="94" cy="886" r="21" fill="#f7d2b5"/>
+    </g>
+    <!-- Bottom Right Cluster -->
+    <g opacity="0.92">
+      <ellipse cx="495" cy="870" rx="36" ry="14" transform="rotate(-35 495 870)" fill="#7d9780"/>
+      <ellipse cx="445" cy="920" rx="32" ry="13" transform="rotate(-12 445 920)" fill="#96af98"/>
+      <circle cx="494" cy="914" r="36" fill="#f3b28c"/>
+      <circle cx="494" cy="914" r="23" fill="#e68d73"/>
+      <circle cx="446" cy="886" r="21" fill="#f7d2b5"/>
+    </g>
+  </svg>
+
+  <!-- CURTAIN REVEAL -->
   <div class="curtain-wrapper" id="curtainWrapper">
     <div class="curtain-panel curtain-left"></div>
     <div class="curtain-panel curtain-right"></div>
-    <button class="crest-btn" id="openBtn" aria-label="Tap to Open">
+    <div class="crest-btn" id="openBtn">
+      <div class="crest-ring-label">ENGAGEMENT</div>
       <div class="crest-initials">M &amp; D</div>
       <div class="crest-sub">Tap to Open</div>
-    </button>
+    </div>
   </div>
 
-  <!-- MAIN INVITATION -->
-  <main class="canvas-frame">
-    <section class="section">
-      <div class="gold-divider"><span></span><div class="gold-diamond"></div><span></span></div>
-      <p class="invite-lead">You are cordially invited to the</p>
-      <h1 class="hero-title">Engagement<br>Ceremony</h1>
-      <p class="of-word">of</p>
+  <!-- MAIN INVITATION CONTENT -->
+  <main class="page-content">
+    <!-- Top Silk Valance Swag -->
+    <svg class="top-drape" viewBox="0 0 472 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 0 Q118 54 236 14 Q354 54 472 0 Z" fill="#56705a" opacity="0.22"/>
+      <path d="M0 0 Q118 46 236 10 Q354 46 472 0" stroke="#c89d4c" stroke-width="1.8" fill="none"/>
+    </svg>
 
-      <!-- Interlocking Gold Rings -->
-      <div class="rings-wrap">
-        <svg viewBox="0 0 140 84" width="110" height="66" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ringGold" x1="0" y1="0" x2="140" y2="84" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f2d694"/>
-              <stop offset="50%" stop-color="#c69c53"/>
-              <stop offset="100%" stop-color="#8c6723"/>
-            </linearGradient>
-          </defs>
-          <circle cx="52" cy="44" r="28" stroke="url(#ringGold)" stroke-width="6.5"/>
-          <circle cx="88" cy="40" r="28" stroke="url(#ringGold)" stroke-width="6.5"/>
-          <polygon points="88,4 95,12 88,18 81,12" fill="#e7cf9b" stroke="#a87f38" stroke-width="1.2"/>
-        </svg>
-      </div>
+    <div class="ornament-line"><span></span><div class="ornament-diamond"></div><span></span></div>
+    <p class="invite-lead">Together with our families, you are invited to the</p>
+    <h1 class="hero-title">Engagement<br>Ceremony</h1>
+    <p class="of-word">of</p>
 
-      <h2 class="couple-names">Manjunath <span class="ampersand">&amp;</span> Deepa</h2>
-      <div class="gold-divider"><span></span><div class="gold-diamond"></div><span></span></div>
+    <!-- Interlocking Gold Rings -->
+    <div class="rings-wrap">
+      <svg viewBox="0 0 150 86" width="124" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="150" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f5dc9c"/>
+            <stop offset="50%" stop-color="#c89d4c"/>
+            <stop offset="100%" stop-color="#87611d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="56" cy="46" r="29" stroke="url(#goldGrad)" stroke-width="6.5"/>
+        <circle cx="94" cy="42" r="29" stroke="url(#goldGrad)" stroke-width="6.5"/>
+        <polygon points="94,3 102,12 94,19 86,12" fill="#fffdf9" stroke="#c89d4c" stroke-width="1.5"/>
+      </svg>
+    </div>
 
-      <!-- SCRATCH TO REVEAL DATE -->
-      <div class="scratch-box">
-        <p class="scratch-label">Scratch the Heart to Reveal the Date</p>
-        <div class="heart-stage">
-          <div class="revealed-date">
-            <div class="revealed-day">Sunday</div>
-            <div class="revealed-main">20th December<br>2026</div>
-            <div class="revealed-time">At 10:30 AM</div>
-          </div>
-          <canvas id="scratchCanvas" width="240" height="210"></canvas>
+    <h2 class="couple-names">Manjunath <span class="ampersand">&amp;</span> Deepa</h2>
+    <div class="ornament-line"><span></span><div class="ornament-diamond"></div><span></span></div>
+    <p class="blessing-sub">As we begin a new chapter of love, laughter, and lifelong togetherness</p>
+
+    <!-- Classical Tiered Stone Garden Fountain SVG -->
+    <div class="fountain-wrap">
+      <svg viewBox="0 0 260 115" width="220" height="96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Water arcs -->
+        <path d="M130 22 Q105 26 95 48" stroke="#9ec4c5" stroke-width="1.8" stroke-dasharray="3 3"/>
+        <path d="M130 22 Q155 26 165 48" stroke="#9ec4c5" stroke-width="1.8" stroke-dasharray="3 3"/>
+        <path d="M92 52 Q72 60 64 82" stroke="#9ec4c5" stroke-width="1.8" stroke-dasharray="3 3"/>
+        <path d="M168 52 Q188 60 196 82" stroke="#9ec4c5" stroke-width="1.8" stroke-dasharray="3 3"/>
+        <!-- Top Finial & Basin -->
+        <circle cx="130" cy="20" r="5" fill="#d8cfc0" stroke="#b6a994"/>
+        <path d="M90 46 Q130 62 170 46 Z" fill="#e5ddd0" stroke="#b6a994" stroke-width="1.5"/>
+        <!-- Pedestal -->
+        <rect x="121" y="54" width="18" height="28" rx="4" fill="#d8cfc0" stroke="#b6a994"/>
+        <!-- Lower Wide Basin -->
+        <path d="M52 80 Q130 102 208 80 Z" fill="#e5ddd0" stroke="#b6a994" stroke-width="1.8"/>
+        <rect x="85" y="92" width="90" height="12" rx="4" fill="#cfc4b2" stroke="#a69882"/>
+      </svg>
+    </div>
+
+    <!-- SCRATCH TO REVEAL DATE -->
+    <div class="luxury-card">
+      <p class="section-kicker">Scratch the Heart to Reveal</p>
+      <div class="heart-stage">
+        <div class="revealed-date">
+          <div class="revealed-day">SUNDAY</div>
+          <div class="revealed-main">20th December<br>2026</div>
+          <div class="revealed-time">10:30 AM Onwards</div>
         </div>
-        <div class="save-pill">Save The Date</div>
+        <canvas id="scratchCanvas" width="260" height="225"></canvas>
+        <div class="scratch-cursor" id="scratchCursor"></div>
       </div>
+      <div class="save-pill">Save The Date</div>
+    </div>
 
-      <!-- VENUE & CONTACT -->
-      <div class="venue-card" id="venueCard">
-        <div class="venue-heading">Venue</div>
-        <p class="venue-address">
-          <strong>Vijay Function Hall</strong><br>
-          Radio Kendra, Near Itagi Petrol Pump<br>
-          Vijayapur
-        </p>
-        <div class="contact-strip">
-          <div>For Enquiries &amp; Blessings</div>
-          <div class="contact-numbers">8105132224 / 7411477101</div>
-        </div>
+    <!-- LIVE COUNTDOWN -->
+    <div class="luxury-card">
+      <p class="section-kicker">Counting Down The Moments</p>
+      <div class="countdown-grid">
+        <div class="cd-box"><div class="cd-num" id="cdDays">17</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
       </div>
+    </div>
 
-      <p class="footer-blessing">We look forward to celebrating with you!</p>
-    </section>
+    <!-- VENUE & CONTACT -->
+    <div class="luxury-card">
+      <p class="section-kicker">Ceremony Venue</p>
+      <!-- Gold Map Pin Icon -->
+      <svg viewBox="0 0 36 44" width="30" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 2C9.7 2 3 8.7 3 17C3 28.2 18 42 18 42C18 42 33 28.2 33 17C33 8.7 26.3 2 18 2Z" fill="#c89d4c"/>
+        <circle cx="18" cy="17" r="6" fill="#fffdf9"/>
+      </svg>
+      <h3 class="venue-title">Vijay Function Hall</h3>
+      <p class="venue-text">
+        Radio Kendra, Near Itagi Petrol Pump<br>
+        Vijayapur
+      </p>
+      <div class="contact-divider"></div>
+      <div class="contact-label">Contact Numbers</div>
+      <div class="contact-nums">8105132224 / 7411477101</div>
+    </div>
+
+    <p class="closing-note">Your presence &amp; blessings mean the world to us</p>
   </main>
 
   <script>
-    // 1. Curtain Open Logic
+    // 1. Live Countdown to Dec 20, 2026 10:30 AM IST
+    const targetDate = new Date('2026-12-20T10:30:00+05:30').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, targetDate - now);
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Curtain Reveal
     const curtainWrapper = document.getElementById('curtainWrapper');
-    const openBtn = document.getElementById('openBtn');
     function openCurtains() {
       curtainWrapper.classList.add('opened');
     }
-    openBtn.addEventListener('click', openCurtains);
+    document.getElementById('openBtn').addEventListener('click', openCurtains);
 
-    // 2. Heart Scratch Card Setup
+    // 3. Glittering Sage-Green Heart Scratch Card
     const scratchCanvas = document.getElementById('scratchCanvas');
     const sCtx = scratchCanvas.getContext('2d');
+    const cursorEl = document.getElementById('scratchCursor');
 
     function drawHeartFoil() {
-      sCtx.clearRect(0, 0, 240, 210);
+      sCtx.clearRect(0, 0, 260, 225);
       sCtx.save();
       sCtx.beginPath();
-      const topCurveHeight = 210 * 0.3;
-      sCtx.moveTo(120, topCurveHeight);
-      sCtx.bezierCurveTo(120, 0, 10, 0, 10, topCurveHeight);
-      sCtx.bezierCurveTo(10, 115, 120, 155, 120, 198);
-      sCtx.bezierCurveTo(120, 155, 230, 115, 230, topCurveHeight);
-      sCtx.bezierCurveTo(230, 0, 120, 0, 120, topCurveHeight);
+      const topY = 66;
+      sCtx.moveTo(130, topY);
+      sCtx.bezierCurveTo(130, 8, 12, 8, 12, topY);
+      sCtx.bezierCurveTo(12, 126, 130, 168, 130, 212);
+      sCtx.bezierCurveTo(130, 168, 248, 126, 248, topY);
+      sCtx.bezierCurveTo(248, 8, 130, 8, 130, topY);
       sCtx.closePath();
 
-      const grad = sCtx.createLinearGradient(0, 0, 240, 210);
-      grad.addColorStop(0, '#6f8872');
-      grad.addColorStop(0.5, '#4f6653');
-      grad.addColorStop(1, '#3b4e3e');
+      const grad = sCtx.createLinearGradient(0, 0, 260, 225);
+      grad.addColorStop(0, '#78937b');
+      grad.addColorStop(0.5, '#526b55');
+      grad.addColorStop(1, '#364b39');
       sCtx.fillStyle = grad;
       sCtx.fill();
 
-      sCtx.lineWidth = 3;
-      sCtx.strokeStyle = '#c69c53';
+      sCtx.lineWidth = 3.5;
+      sCtx.strokeStyle = '#c89d4c';
       sCtx.stroke();
 
-      // Shimmer dots inside heart
-      sCtx.fillStyle = 'rgba(231, 207, 155, 0.55)';
-      for (let i = 0; i < 45; i++) {
-        const rx = 35 + Math.random() * 170;
-        const ry = 25 + Math.random() * 135;
+      // Gold glitter flecks
+      for (let i = 0; i < 65; i++) {
+        const gx = 35 + Math.random() * 190;
+        const gy = 28 + Math.random() * 150;
+        sCtx.fillStyle = i % 2 === 0 ? 'rgba(235, 210, 150, 0.7)' : 'rgba(255, 255, 255, 0.45)';
         sCtx.beginPath();
-        sCtx.arc(rx, ry, 1.8, 0, Math.PI * 2);
+        sCtx.arc(gx, gy, 1.8, 0, Math.PI * 2);
         sCtx.fill();
       }
 
-      sCtx.fillStyle = '#fbf8f1';
-      sCtx.font = '600 13px Montserrat, sans-serif';
+      sCtx.fillStyle = '#fffdf9';
+      sCtx.font = '600 13px Cinzel, serif';
       sCtx.textAlign = 'center';
-      sCtx.fillText('SCRATCH HERE', 120, 102);
+      sCtx.fillText('SCRATCH HERE', 130, 110);
       sCtx.restore();
     }
     drawHeartFoil();
 
-    let isScratching = false;
     let confettiTriggered = false;
-
     function scratchAt(x, y) {
+      cursorEl.style.opacity = '1';
+      cursorEl.style.left = x + 'px';
+      cursorEl.style.top = y + 'px';
       sCtx.globalCompositeOperation = 'destination-out';
       sCtx.beginPath();
-      sCtx.arc(x, y, 24, 0, Math.PI * 2);
+      sCtx.arc(x, y, 28, 0, Math.PI * 2);
       sCtx.fill();
       if (!confettiTriggered) {
         confettiTriggered = true;
@@ -491,61 +669,45 @@
       }
     }
 
-    scratchCanvas.addEventListener('pointerdown', (e) => {
-      isScratching = true;
-      const rect = scratchCanvas.getBoundingClientRect();
-      scratchAt(e.clientX - rect.left, e.clientY - rect.top);
-    });
-    window.addEventListener('pointerup', () => isScratching = false);
-    scratchCanvas.addEventListener('pointermove', (e) => {
-      if (!isScratching) return;
-      const rect = scratchCanvas.getBoundingClientRect();
-      scratchAt(e.clientX - rect.left, e.clientY - rect.top);
-    });
-
-    // 3. Ambient Gold Bokeh & Confetti Particles
+    // 4. Gold Bokeh & Celebration Confetti
     const pCanvas = document.getElementById('particles');
     const pCtx = pCanvas.getContext('2d');
-    function resizeParticles() {
-      pCanvas.width = window.innerWidth;
-      pCanvas.height = window.innerHeight;
-    }
-    resizeParticles();
-    window.addEventListener('resize', resizeParticles);
-
-    const particles = Array.from({ length: 28 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: 1.5 + Math.random() * 2.5,
-      vy: -0.3 - Math.random() * 0.5,
+    const particles = Array.from({ length: 34 }, () => ({
+      x: Math.random() * 540,
+      y: Math.random() * 960,
+      r: 1.5 + Math.random() * 2.8,
+      vy: -0.35 - Math.random() * 0.5,
       vx: (Math.random() - 0.5) * 0.4,
-      confetti: false
+      confetti: false,
+      color: 'rgba(200, 157, 76, 0.45)'
     }));
 
     function burstConfetti() {
-      for (let i = 0; i < 65; i++) {
+      const palette = ['#c89d4c', '#ebd296', '#56705a', '#e68d73'];
+      for (let i = 0; i < 85; i++) {
         particles.push({
-          x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
-          y: window.innerHeight * 0.45,
-          r: 3 + Math.random() * 4,
-          vy: -3 - Math.random() * 5,
-          vx: (Math.random() - 0.5) * 7,
-          confetti: true
+          x: 270 + (Math.random() - 0.5) * 160,
+          y: 420,
+          r: 3 + Math.random() * 4.5,
+          vy: -3.5 - Math.random() * 5.5,
+          vx: (Math.random() - 0.5) * 8,
+          confetti: true,
+          color: palette[i % palette.length]
         });
       }
     }
 
     function animateParticles() {
-      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      pCtx.clearRect(0, 0, 540, 960);
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
         if (p.confetti) {
-          p.vy += 0.14; // gravity
+          p.vy += 0.13;
         } else if (p.y < -10) {
-          p.y = pCanvas.height + 10;
+          p.y = 970;
         }
-        pCtx.fillStyle = p.confetti ? '#c69c53' : 'rgba(198, 156, 83, 0.45)';
+        pCtx.fillStyle = p.color;
         pCtx.beginPath();
         pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         pCtx.fill();
@@ -554,22 +716,61 @@
     }
     animateParticles();
 
-    // Automated demo sequence trigger (used by GitHub Actions video renderer)
+    // Smooth easing scroll helper
+    function smoothScrollTo(targetY, duration) {
+      return new Promise((resolve) => {
+        const startY = window.scrollY;
+        const diff = targetY - startY;
+        const startTime = performance.now();
+        function step(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / duration);
+          const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          window.scrollTo(0, startY + diff * ease);
+          if (t < 1) requestAnimationFrame(step);
+          else resolve();
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // 5. Choreographed 17-Second Luxury Showcase Sequence
     window.runAutoDemo = async function() {
-      await new Promise(r => setTimeout(r, 1400));
+      // Pause on closed crest so viewers see "M & D - Tap to Open"
+      await new Promise(r => setTimeout(r, 1800));
       openCurtains();
-      await new Promise(r => setTimeout(r, 2600));
-      // Smooth scratch strokes across the heart
-      for (let row = 65; row <= 135; row += 22) {
-        for (let col = 65; col <= 175; col += 14) {
-          scratchAt(col, row);
-          await new Promise(r => setTimeout(r, 35));
+
+      // Let hero card & fountain breathe
+      await new Promise(r => setTimeout(r, 3200));
+
+      // Scroll smoothly so the Scratch Heart is centered
+      await smoothScrollTo(320, 1400);
+      await new Promise(r => setTimeout(r, 600));
+
+      // Diagonal zig-zag swipe across the heart
+      const strokes = [
+        [75, 70, 185, 85],
+        [185, 95, 70, 115],
+        [75, 125, 185, 140],
+        [165, 150, 95, 165]
+      ];
+      for (const [x1, y1, x2, y2] of strokes) {
+        const steps = 16;
+        for (let i = 0; i <= steps; i++) {
+          const x = x1 + ((x2 - x1) * i) / steps;
+          const y = y1 + ((y2 - y1) * i) / steps;
+          scratchAt(x, y);
+          await new Promise(r => setTimeout(r, 24));
         }
       }
-      await new Promise(r => setTimeout(r, 2200));
-      // Smooth scroll down to show Venue & Contact
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-      await new Promise(r => setTimeout(r, 3200));
+      cursorEl.style.opacity = '0';
+
+      // Let revealed date & confetti shine
+      await new Promise(r => setTimeout(r, 2400));
+
+      // Smoothly glide down to Countdown + Vijay Function Hall Venue & Contact
+      await smoothScrollTo(document.body.scrollHeight - 960, 2600);
+      await new Promise(r => setTimeout(r, 3400));
     };
   </script>
 </body>
